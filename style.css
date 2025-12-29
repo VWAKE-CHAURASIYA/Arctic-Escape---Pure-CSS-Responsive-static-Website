@@ -1,0 +1,811 @@
+/* This Arctic Escape Projects are competely based on pure css:  */
+
+/* Step1: here we use SMACSS: 
+Base: Defines default HTML element styles (like body, h1, a), similar to a CSS reset.
+Layout: Divides the page into major sections (header, footer, sidebar) using classes (e.g., .l-header).
+Modules: Reusable, smaller components (like a navigation bar, widget, or form) that form the building blocks of layouts (e.g., .nav, .widget).
+State: Describes how modules and layouts change in different states (e.g., .is-active, .is-hidden, .is-error).
+Theme: Styles that change the visual appearance (colors, backgrounds) to create different themes (e.g., dark/light modes) */
+
+/* BASE: */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* NOW WE NEED TO DEFINE THE MAIN SIZE:  */
+html {
+  font-size: 94%;
+
+  /* ALWAYS REMEMBER: 
+     1 REM = 16PX (DEFAULT)
+     16PX = 100%
+     1PX = 100/16 = 6.25%   
+     
+     AS WE USED HERE , 94%, THAT MEANS 94% OF 16PX == 15.04PX
+     100% = 15.04PX
+     1PX = 6.65%*/
+}
+
+/* LAYOUT*/
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* THEME:*/
+
+:root {
+  --Main_color: black;
+  --Main-head-color: blue;
+  --Main-subhead-color: gray;
+  --shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+  --btn_color: white;
+  --para-white: white;
+  --Main-head: monospace;
+  --para-gray: gray;
+}
+
+/* STATE:*/
+.btnstate {
+  display: inline-block;
+  padding: 1rem 2rem;
+  border: 0.1rem solid black;
+  color: var(--btn_color);
+  text-decoration: none;
+  background-color: transparent;
+  text-transform: uppercase;
+  border-radius: 2rem;
+  -webkit-border-radius: 2rem;
+  -moz-border-radius: 2rem;
+  -ms-border-radius: 2rem;
+  -o-border-radius: 2rem;
+
+  &:hover {
+    background-color: blue;
+    transition: all 0.2s linear;
+    -webkit-transition: all 0.2s linear;
+    -moz-transition: all 0.2s linear;
+    -ms-transition: all 0.2s linear;
+    -o-transition: all 0.2s linear;
+  }
+}
+
+/* Modules - Resuable code:  */
+
+.common-head {
+  font-size: 1.7rem;
+  font-family: var(--Main-head);
+  color: var(--Main-head-color);
+  font-weight: 700;
+  letter-spacing: 0.1rem;
+  text-transform: capitalize;
+}
+
+.common-subhead {
+  font-size: 1rem;
+  font-family: var(--Main-head);
+  color: var(--Main-subhead-color);
+  font-weight: 100;
+  letter-spacing: 0.1rem;
+  text-transform: capitalize;
+  margin: 0 0 4rem 0;
+}
+
+/* Css styles*/
+header {
+  box-shadow: var(--shadow);
+}
+
+.header-view {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+
+  & .logo img {
+    width: 10rem;
+    height: 5rem;
+    border-radius: 5rem;
+    -webkit-border-radius: 5rem;
+    -moz-border-radius: 5rem;
+    -ms-border-radius: 5rem;
+    -o-border-radius: 5rem;
+  }
+
+  & .navbar .navlist ul {
+    display: flex;
+    margin: 2rem auto;
+    list-style-type: none;
+    justify-content: space-evenly;
+    cursor: pointer;
+    text-transform: uppercase;
+  }
+
+  & a {
+    text-decoration: none;
+    color: var(--Main_color);
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: -0.5rem;
+      left: 0;
+      width: 0%;
+      border-width: 0%;
+      border-color: transparent;
+      border-style: solid;
+    }
+
+    &:hover {
+      border-width: 100%;
+      border-color: blue;
+      border-bottom-style: solid;
+      transition: all 0.1s linear;
+      -webkit-transition: all 0.1s linear;
+      -moz-transition: all 0.1s linear;
+      -ms-transition: all 0.1s linear;
+      -o-transition: all 0.1s linear;
+    }
+  }
+}
+
+.hero {
+  background-image: linear-gradient(to right, blue, white);
+  height: 88vh;
+  width: 100%;
+
+  & .container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    justify-items: center;
+
+    & .hero-contents {
+      margin: 5rem auto;
+      display: flex;
+      flex-direction: column;
+
+      & .herosubhead {
+        font-size: 1rem;
+        letter-spacing: 0.2rem;
+        text-transform: capitalize;
+        color: var(--para-white);
+        margin: 2rem 1rem 2rem 0;
+      }
+
+      & .herohead h1 {
+        margin: 0rem 1rem 2rem 0;
+        font-size: 2.3rem;
+        font-family: monospace;
+        text-transform: uppercase;
+        color: var(--para-white);
+        font-weight: 700;
+      }
+
+      & .heropara {
+        margin: 0rem 1rem 2rem 0;
+        font-size: 1rem;
+        text-align: justify;
+        font-family: cursive;
+        text-transform: capitalize;
+        color: var(--para-white);
+      }
+    }
+
+    & .hero-image img {
+      margin: 5rem auto;
+      width: 25rem;
+      height: 18rem;
+      border-radius: 2rem;
+      -webkit-border-radius: 2rem;
+      -moz-border-radius: 2rem;
+      -ms-border-radius: 2rem;
+      -o-border-radius: 2rem;
+      box-shadow: 1rem 1rem 2rem 0.3rem black;
+    }
+  }
+}
+
+/* Adding shape divider plugin:  */
+.custom-shape-divider-bottom-1765288301 {
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  transform: rotate(180deg);
+}
+
+.custom-shape-divider-bottom-1765288301 svg {
+  position: relative;
+  display: block;
+  width: calc(100% + 1.3px);
+  height: 200px;
+}
+
+.custom-shape-divider-bottom-1765288301 .shape-fill {
+  fill: #ffffff;
+}
+
+/* About section started here:*/
+
+.about {
+  margin: 6rem 0;
+
+  & .container {
+    & .about-content {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+
+      & .content-box {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        text-align: justify;
+        justify-content: center;
+        align-items: center;
+        box-shadow: var(--shadow);
+        padding: 3rem;
+        cursor: pointer;
+
+        & .about-cont-img img {
+          width: 100%;
+          aspect-ratio: 1.5;
+        }
+
+        & .about-cont-head {
+          font-size: 1.2rem;
+          text-transform: uppercase;
+          color: var(--Main-head-color);
+          font-family: var(--Main-head);
+        }
+
+        & .about-cont-para {
+          font-size: 1rem;
+          text-transform: capitalize;
+          color: var(--para-gray);
+        }
+      }
+    }
+  }
+}
+
+/* About section Ends here---- */
+
+/* Explore Section Starts here: */
+.explore {
+  margin: 5rem 0 0rem 0;
+
+  & .container {
+    .explore-content {
+      display: grid;
+      gap: 2rem;
+      grid-template-columns: repeat(3, 1fr);
+
+      & .explore-box {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        box-shadow: var(--shadow);
+        width: 23.5rem;
+        padding: 3rem;
+        cursor: pointer;
+        justify-content: center;
+        align-items: center;
+        text-align: justify;
+        margin: 0 0 5rem 0;
+
+        & .explore-img img {
+          width: 100%;
+          aspect-ratio: 1.5;
+        }
+
+        & .explore-head {
+          color: var(--Main-head-color);
+          font-family: monospace;
+        }
+
+        & .explore-para {
+          color: var(--para-gray);
+        }
+      }
+    }
+  }
+}
+/* Explore Sections Ends here:  */
+
+/* Footer section Starts here: */
+footer {
+  width: 100%;
+  padding: 5rem 0 2rem 0;
+  background-color: var(--Main_color);
+  position: relative;
+
+  & .container {
+    & .footer-content {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      text-align: justify;
+
+      & .footer-cont-left img {
+        width: 20rem;
+        aspect-ratio: 1.5;
+        box-shadow: 2rem -2rem 2rem 0.4rem whitesmoke;
+        border-radius: 2rem;
+        -webkit-border-radius: 2rem;
+        -moz-border-radius: 2rem;
+        -ms-border-radius: 2rem;
+        -o-border-radius: 2rem;
+      }
+
+      & .footer-cont-middle {
+        margin: 3rem auto;
+
+        & .cont-middle-head {
+          font-family: monospace;
+          font-size: 2rem;
+          color: var(--para-white);
+        }
+
+        & .cont-middle-para {
+          font-family: monospace;
+          font-size: 1rem;
+          color: var(--para-white);
+          letter-spacing: 0.1rem;
+          text-transform: capitalize;
+        }
+      }
+
+      & .footer-cont-right {
+        margin: 3rem auto;
+
+        & .footer-right-links ul {
+          display: flex;
+          gap: 2rem;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+
+          & a {
+            text-transform: capitalize;
+            text-decoration: none;
+            font-size: 1.2rem;
+            color: var(--Main-head-color);
+
+            &:hover {
+              color: var(--btn_color);
+              transform: scale(1.6);
+              -webkit-transform: scale(1.6);
+              -moz-transform: scale(1.6);
+              -ms-transform: scale(1.6);
+              -o-transform: scale(1.6);
+            }
+          }
+        }
+      }
+    }
+
+    & .footer-copyright {
+      width: 100%;
+      margin: 2rem 0 0 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      & .copyright {
+        color: var(--para-white);
+        text-transform: capitalize;
+      }
+    }
+  }
+}
+/* Footer section Ends here: */
+
+/* CREATING A CONTACT PAGE:  */
+
+.form {
+  & .common-head {
+    margin-top: 4rem;
+  }
+
+  & .form-content {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+
+    & label {
+      padding: 0.2rem;
+    }
+
+    & .form-info form .name-email {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    & .form-info label {
+      display: block;
+    }
+
+    & .form-info .name-email input {
+      padding: 0.5rem;
+      width: 12rem;
+    }
+
+    & .form-info .subject input {
+      padding: 0.5rem;
+      width: 31rem;
+    }
+
+    & .form-info .message textarea {
+      padding: 0.5rem;
+      max-width: 31rem;
+      width: 26rem;
+    }
+
+    & .form-info button {
+      padding: 1rem;
+      background-color: var(--Main-head-color);
+      color: var(--btn_color);
+      border-radius: 1rem;
+      -webkit-border-radius: 1rem;
+      -moz-border-radius: 1rem;
+      -ms-border-radius: 1rem;
+      -o-border-radius: 1rem;
+
+      &:hover {
+        transform: scalex(1.2);
+        -webkit-transform: scalex(1.2);
+        -moz-transform: scalex(1.2);
+        -ms-transform: scalex(1.2);
+        -o-transform: scalex(1.2);
+        transition: all linear 0.1s;
+        -webkit-transition: all linear 0.1s;
+        -moz-transition: all linear 0.1s;
+        -ms-transition: all linear 0.1s;
+        -o-transition: all linear 0.1s;
+      }
+    }
+  }
+
+  & .form-map iframe {
+    width: 30rem;
+    height: 20rem;
+    border: 1rem solid black;
+    border-radius: 2rem;
+    -webkit-border-radius: 2rem;
+    -moz-border-radius: 2rem;
+    -ms-border-radius: 2rem;
+    -o-border-radius: 2rem;
+    margin-bottom: 5rem;
+  }
+}
+
+/* creating a focus visible on form :  */
+textarea:focus-visible {
+  border: 0.2rem solid blue;
+}
+
+input:focus-visible {
+  border: 0.2rem solid blue;
+}
+
+/* Form Section Ends here: */
+
+/* Now Making responsive page:  */
+
+/*======================
+RESPONSIVE CSS
+======================*/
+
+/* Mobile First: Default styles already mostly mobile-friendly */
+
+@media (width >= 1300px) {
+  html {
+    font-size: 1rem;
+  }
+
+  .hero {
+    height: 87vh;
+  }
+
+  .custom-shape-divider-bottom-1765288301 svg {
+    position: relative;
+    display: block;
+    width: calc(100% + 1.3px);
+    height: 74px;
+  }
+}
+
+@media (width <1300px) {
+  html {
+    font-size: 0.9rem;
+  }
+
+  .container {
+    max-width: 1100px;
+  }
+
+  .custom-shape-divider-bottom-1765288301 svg {
+    position: relative;
+    display: block;
+    width: calc(100% + 1.3px);
+    height: 71px;
+  }
+}
+
+@media (width < 1150px) {
+  html {
+    font-size: 0.8rem;
+  }
+
+  .container {
+    max-width: 800px;
+  }
+
+  .hero {
+    height: 89vh;
+  }
+
+  .custom-shape-divider-bottom-1765288301 svg {
+    position: relative;
+    display: block;
+    width: calc(100% + 1.3px);
+    height: 77px;
+  }
+
+  .about {
+    & .container {
+      & .about-content {
+        grid-template-columns: repeat(2, 1fr);
+
+        & .about-box {
+          width: 30.5rem;
+        }
+      }
+    }
+  }
+
+  .explore {
+    & .container {
+      & .explore-content {
+        grid-template-columns: repeat(2, 1fr);
+
+        & .explore-box {
+          width: 30.5rem;
+        }
+      }
+    }
+  }
+
+  footer {
+    & .container {
+      & .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+        & .footer-cont-right {
+          & .footer-right-links ul {
+            display: none;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (width <860px) {
+  html {
+    font-size: 0.7rem;
+  }
+
+  .container {
+    max-width: 600px;
+  }
+
+  .hero {
+    height: 90vh;
+    & .container {
+      display: flex;
+      flex-direction: column-reverse;
+      justify-content: center;
+      align-items: center;
+
+      & .hero-contents {
+        & .hero-link {
+          display: inline-block;
+          margin: 0 auto;
+        }
+      }
+
+      & .hero-image img {
+        width: 30rem;
+        height: 20rem;
+      }
+    }
+  }
+
+  .custom-shape-divider-bottom-1765288301 svg {
+    position: relative;
+    display: block;
+    width: calc(100% + 1.3px);
+    height: 74px;
+  }
+
+  .about {
+    & .container {
+      & .about-content {
+        grid-template-columns: repeat(1, 1fr);
+        margin: 0 auto;
+
+        & .content-box {
+          width: 54rem;
+
+          & .about-cont-img {
+            & img {
+              width: 100%;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .explore {
+    & .container {
+      & .explore-content {
+        grid-template-columns: repeat(1, 1fr);
+        margin: 0 auto;
+
+        & .explore-box {
+          width: 54rem;
+        }
+      }
+    }
+  }
+
+  footer {
+    & .container {
+      & .footer-content {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        grid-template-columns: repeat(1, 1fr);
+        margin: 2rem auto;
+
+
+        & .footer-cont-middle{
+          text-align: center;
+          display: flex;
+          flex-direction: column;
+          gap: 2rem;
+        }
+
+        & .footer-cont-right {
+          & .footer-right-links ul{
+            display: inline;
+            flex-direction: row;
+            text-transform: capitalize;
+            display: flex;
+            gap: 3rem;
+            justify-content: center;
+          }
+        }
+      }
+    }
+  }
+
+  /* handling contact page:  */
+  .form
+  {
+    & .form-content{
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+      justify-content: center;
+      align-items: center;
+    }
+  }
+}
+
+@media (width <660px) {
+
+  html{
+    font-size: 0.6rem;
+  }
+
+  .container{
+    max-width:400px;
+  }
+
+  .header-view{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    & .navbar{
+      & .navlist ul{
+        display: flex;
+        justify-content: space-evenly;
+        gap: 4rem;
+      }
+    }
+  }
+
+      .custom-shape-divider-bottom-1765288301 svg {
+        position: relative;
+        display: none;
+        width: calc(100% + 1.3px);
+        height: 0px;
+    }
+
+        .hero {
+          height: 100vh;
+        & .container {
+            & .hero-image img {
+                width: 35rem;
+                height: 25rem;
+            }
+        }
+      }
+
+
+        .about {
+    & .container {
+      & .about-content {
+        grid-template-columns: repeat(1, 1fr);
+        margin: 0 auto;
+
+        & .content-box {
+          width: 40rem;
+
+          & .about-cont-img {
+            & img {
+              width: 100%;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .explore {
+    & .container {
+      & .explore-content {
+        grid-template-columns: repeat(1, 1fr);
+        margin: 0 auto;
+
+        & .explore-box {
+          width: 40rem;
+        }
+      }
+    }
+  }
+}
+
+
+/* Responsiveness Practise completed;  */
+
+
+
+/* Now adding scroll track property: */
+
+::-webkit-scrollbar{
+  width: 10px;
+  height: 10px;
+}
+
+
+::-webkit-scrollbar-track {
+  background-image: linear-gradient(to right, rgba(0, 0, 255, 0.4), white);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--Main-head-color);
+}
+
